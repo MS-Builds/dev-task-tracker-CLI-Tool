@@ -38,6 +38,12 @@ Running `mytask` with no arguments prints a friendly welcome banner (figlet word
 mytask add "fix the login bug"
 ```
 
+You can optionally add a task to a project by passing a project name after the description:
+
+```bash
+mytask add "fix the login bug" frontend
+```
+
 Prints back the new task's ID. Wrap the description in quotes if it has spaces, otherwise only the first word gets picked up.
 
 ### List tasks
@@ -74,9 +80,26 @@ Gone. There's no undo, so be sure. (IDs of remaining tasks are renumbered after 
 ### Change status
 
 ```bash
+mytask mark:to-do <id>        # to-do
 mytask mark:ip <id>           # in-progress (short)
 mytask mark:in-progress <id>  # in-progress (long)
 mytask mark:done <id>         # done
+```
+
+### Project commands
+
+```bash
+mytask list:project           # list all projects with task counts
+mytask list:project <name>    # list tasks for a specific project
+mytask update:project <name> <new-name>  # rename a project
+mytask delete:project <name>  # delete a project and its tasks
+```
+
+### Table view
+
+```bash
+mytask table                 # display tasks in a table grouped by project
+mytask table <project>       # display tasks for one project in a table
 ```
 
 ## Where tasks are stored
@@ -96,12 +119,14 @@ Each task looks like:
   "id": 0,
   "description": "fix the login bug",
   "status": "to-do",
+  "project": "General",
   "createdAt": "2026-04-29T04:22:38.316Z",
   "updatedAt": "2026-04-29T04:23:33.197Z"
 }
 ```
 
 Status is one of: `to-do`, `in-progress`, `done`.
+The `project` field defaults to `General` when not provided.
 
 The file is written with `JSON.stringify(..., null, 2)`, so it's perfectly fine to open and tweak by hand if you ever need to.
 
